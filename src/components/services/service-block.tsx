@@ -1,6 +1,7 @@
 import { ButtonLink } from "@/components/ui/button";
 import { AvitoStage, MapCard } from "@/components/ui/scenes";
 import { ServiceArt } from "@/components/ui/service-art";
+import { ServiceVisual, hasServiceVisual } from "@/components/visuals";
 import { cn } from "@/lib/cn";
 import type { MainService, Visual } from "@/lib/services";
 import Link from "next/link";
@@ -83,14 +84,15 @@ function VisualScene({ kind }: { kind: Visual }) {
 }
 
 export function ServiceBlock({ service, index }: { service: MainService; index: number }) {
+  const rich = hasServiceVisual(service.id);
   return (
     <section className={cn("svc", index % 2 === 1 && "alt")} id={service.id}>
       <div className="wrap">
         <article className="svc-card reveal">
           <div className="svc-body">
             <div className="svc-meta">
-              <ServiceArt id={service.id} size={56} />
-              <span className="svc-n">{String(index + 1).padStart(2, "0")} / 08</span>
+              {!rich && <ServiceArt id={service.id} size={56} />}
+              <span className={cn("svc-n", rich && "mr-auto")}>{String(index + 1).padStart(2, "0")} / 08</span>
               {service.priority && <span className="svc-prio">Приоритет</span>}
             </div>
             <h2>{service.title}</h2>
@@ -129,8 +131,8 @@ export function ServiceBlock({ service, index }: { service: MainService; index: 
               </Link>
             </div>
           </div>
-          <div className={cn("svc-visual", visualClass[service.visual])}>
-            <VisualScene kind={service.visual} />
+          <div className={cn("svc-visual", rich ? `vz-bg vz-${service.id}` : visualClass[service.visual])}>
+            {rich ? <ServiceVisual id={service.id} /> : <VisualScene kind={service.visual} />}
           </div>
         </article>
       </div>
