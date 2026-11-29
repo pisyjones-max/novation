@@ -1,29 +1,7 @@
-import type { ReactNode } from "react";
 import { SectionHead } from "@/components/ui/section-head";
+import { ServiceArt } from "@/components/ui/service-art";
 import { cn } from "@/lib/cn";
-import { moreServices, type MoreService } from "@/lib/services";
-
-const icons: Record<MoreService["icon"], ReactNode> = {
-  box: (
-    <>
-      <path d="M21 8l-9-5-9 5 9 5 9-5z" />
-      <path d="M3 8v8l9 5 9-5V8M12 13v8" />
-    </>
-  ),
-  search: (
-    <>
-      <circle cx="11" cy="11" r="7" />
-      <path d="M20 20l-4-4" />
-    </>
-  ),
-  flow: (
-    <>
-      <rect x="3" y="3" width="6" height="6" rx="1.5" />
-      <rect x="15" y="15" width="6" height="6" rx="1.5" />
-      <path d="M9 6h6a3 3 0 013 3v6" />
-    </>
-  ),
-};
+import { moreServices } from "@/lib/services";
 
 export function MoreServices() {
   return (
@@ -46,7 +24,7 @@ export function MoreServices() {
             <article key={s.id} id={s.id} className={cn("more reveal", s.dark && "ink-t", i > 0 && `d${i}`)}>
               <div className="more-top">
                 <span className="more-ico" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">{icons[s.icon]}</svg>
+                  <ServiceArt id={s.id} size={56} />
                 </span>
                 <span className="svc-n">{String(i + 6).padStart(2, "0")} / 08</span>
               </div>

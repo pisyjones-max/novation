@@ -1,3 +1,4 @@
+import { Icon, type IconName } from "@/components/ui/icon";
 import { SectionHead } from "@/components/ui/section-head";
 
 const steps = [
@@ -7,6 +8,7 @@ const steps = [
   ["Запуск", "Запускаем каналы и следим за первыми обращениями."],
   ["Рост", "Оптимизируем, масштабируем то, что работает, и отчитываемся."],
 ] as const;
+const stepIcons: IconName[] = ["talk", "audit", "prepare", "launch", "growth"];
 
 export function Process() {
   return (
@@ -29,7 +31,10 @@ export function Process() {
           {steps.map(([t, d], i) => (
             <div key={t} className="step">
               <span className="step-dot">{String(i + 1).padStart(2, "0")}</span>
-              <h3>{t}</h3>
+              <h3>
+                <Icon name={stepIcons[i]} className="step-ico" />
+                {t}
+              </h3>
               <p>{d}</p>
             </div>
           ))}

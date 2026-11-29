@@ -668,3 +668,16 @@ body.menu-open .header .logo { color: var(--paper); }
 @media (max-width: 719.98px) {
   :root { --panels: 120px; }
 }
+
+/* иллюстрации и иконки (шаг 3) */
+.svc-art { width: 56px; height: 56px; border-radius: 16px; flex: none; }
+.svc-meta .svc-art { margin-right: auto; }
+.more-ico { width: 56px; height: 56px; background: none; }
+.more-ico .svc-art { width: 56px; height: 56px; }
+.step h3 { display: flex; align-items: center; gap: .55rem; }
+.step-ico { width: 22px; height: 22px; flex: none; color: var(--signal); }
+.adv-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2.2rem; }
+.adv-top .n { margin-bottom: 0; }
+.adv-ico { width: 30px; height: 30px; flex: none; color: var(--ink); transition: color .4s; }
+.adv-item:hover .adv-ico { color: var(--signal); }
+@media (max-width: 40rem) { .adv-top { margin-bottom: 1rem; } .adv-top .n { margin-bottom: 0; } }

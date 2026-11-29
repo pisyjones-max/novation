@@ -1,3 +1,4 @@
+import { Icon, type IconName } from "@/components/ui/icon";
 import { SectionHead } from "@/components/ui/section-head";
 
 const items = [
@@ -6,6 +7,7 @@ const items = [
   ["Прозрачно", "Понятные отчёты и доступы к рекламным кабинетам — вы всегда видите, что происходит."],
   ["На связи", "Персональный менеджер и быстрые ответы в удобном мессенджере."],
 ] as const;
+const advIcons: IconName[] = ["combo", "goal", "report", "support"];
 
 export function Advantages() {
   return (
@@ -24,7 +26,10 @@ export function Advantages() {
         <div className="adv">
           {items.map(([t, d], i) => (
             <div key={t} className={`adv-item reveal${i ? ` d${i}` : ""}`}>
-              <div className="n">{String(i + 1).padStart(2, "0")}</div>
+              <div className="adv-top">
+                <div className="n">{String(i + 1).padStart(2, "0")}</div>
+                <Icon name={advIcons[i]} className="adv-ico" />
+              </div>
               <h3>{t}</h3>
               <p>{d}</p>
             </div>

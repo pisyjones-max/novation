@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/ui/button";
 import { AvitoStage, MapCard } from "@/components/ui/scenes";
+import { ServiceArt } from "@/components/ui/service-art";
 import { cn } from "@/lib/cn";
 import type { MainService, Visual } from "@/lib/services";
 import Link from "next/link";
@@ -88,6 +89,7 @@ export function ServiceBlock({ service, index }: { service: MainService; index: 
         <article className="svc-card reveal">
           <div className="svc-body">
             <div className="svc-meta">
+              <ServiceArt id={service.id} size={56} />
               <span className="svc-n">{String(index + 1).padStart(2, "0")} / 08</span>
               {service.priority && <span className="svc-prio">Приоритет</span>}
             </div>

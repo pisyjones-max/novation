@@ -2,4 +2,6 @@
 - [x] шаг 0: перенос в GitHub, npm install, build зелёный
 - [x] шаг 1: блок услуги = 100svh минус панели (--panels), clamp/height-media, scroll-margin-top
 - [x] шаг 2: netlify.toml (Node 22, npm run build); проект Netlify подключает пользователь
-- [ ] шаги 3–8: не начаты
+- [x] шаг 2: пропущен, деплой не нужен
+- [x] шаг 3: 8 SVG услуг (public/illustrations, ~1 КБ), иконки процесса и преимуществ (ui/icon.tsx), OG 1200x630 уже есть
+- [ ] шаги 4–8: не начаты
