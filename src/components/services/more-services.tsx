@@ -1,5 +1,5 @@
 import { SectionHead } from "@/components/ui/section-head";
-import { ServiceArt } from "@/components/ui/service-art";
+import { ServiceVisual } from "@/components/visuals";
 import { cn } from "@/lib/cn";
 import { moreServices } from "@/lib/services";
 
@@ -22,11 +22,11 @@ export function MoreServices() {
         <div className="more-grid">
           {moreServices.map((s, i) => (
             <article key={s.id} id={s.id} className={cn("more reveal", s.dark && "ink-t", i > 0 && `d${i}`)}>
-              <div className="more-top">
-                <span className="more-ico" aria-hidden="true">
-                  <ServiceArt id={s.id} size={56} />
-                </span>
+              <div className="more-top rich">
                 <span className="svc-n">{String(i + 6).padStart(2, "0")} / 08</span>
+              </div>
+              <div className={`more-vz vz-bg vz-${s.id}`}>
+                <ServiceVisual id={s.id} />
               </div>
               <h3>{s.title}</h3>
               <p>{s.text}</p>
