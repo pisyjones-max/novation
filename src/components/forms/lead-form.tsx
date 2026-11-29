@@ -14,11 +14,24 @@ export function LeadForm() {
   const pathname = usePathname();
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (status === "sending") return;
     const fd = new FormData(e.currentTarget);
+
+    const name = String(fd.get("name") ?? "").trim();
+    const phone = String(fd.get("phone") ?? "").trim();
+    const digits = phone.replace(/\D/g, "");
+    const consent = fd.get("consent") === "on";
+    const next: Record<string, string> = {};
+    if (!name) next.name = "Укажите имя";
+    if (digits.length < 10 || digits.length > 15) next.phone = "Проверьте номер телефона";
+    if (!consent) next.consent = "Нужно согласие на обработку персональных данных";
+    setErrors(next);
+    if (Object.keys(next).length > 0) return;
+
     setStatus("sending");
     setMessage("");
 
@@ -27,8 +40,9 @@ export function LeadForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: fd.get("name"),
-          phone: fd.get("phone"),
+          name,
+          phone,
+          consent,
           interests: fd.getAll("interests"),
           company: fd.get("company"), // honeypot
           source: pathname,
@@ -64,18 +78,20 @@ export function LeadForm() {
 
   return (
     <div className="form reveal d2">
-      <form onSubmit={onSubmit}>
+      <form onSubmit={onSubmit} noValidate>
         <h3>Обсудить проект</h3>
         <p className="form-sub">Ответим в течение рабочего дня</p>
 
         <div className="field">
-          <input id={`${uid}-name`} name="name" type="text" placeholder=" " required maxLength={100} autoComplete="name" />
+          <input id={`${uid}-name`} name="name" type="text" placeholder=" " required maxLength={100} autoComplete="name" aria-invalid={!!errors.name} aria-describedby={errors.name ? `${uid}-name-e` : undefined} />
           <label htmlFor={`${uid}-name`}>Имя</label>
         </div>
+        {errors.name && <p className="field-err" id={`${uid}-name-e`} role="alert">{errors.name}</p>}
         <div className="field">
-          <input id={`${uid}-phone`} name="phone" type="tel" placeholder=" " required minLength={10} maxLength={30} inputMode="tel" autoComplete="tel" />
+          <input id={`${uid}-phone`} name="phone" type="tel" placeholder=" " required minLength={10} maxLength={30} inputMode="tel" autoComplete="tel" aria-invalid={!!errors.phone} aria-describedby={errors.phone ? `${uid}-phone-e` : undefined} />
           <label htmlFor={`${uid}-phone`}>Телефон</label>
         </div>
+        {errors.phone && <p className="field-err" id={`${uid}-phone-e`} role="alert">{errors.phone}</p>}
 
         {/* honeypot: скрыто от людей и скринридеров */}
         <div className="hp" aria-hidden="true">
@@ -91,6 +107,14 @@ export function LeadForm() {
             </span>
           ))}
         </div>
+
+        <label className="consent" htmlFor={`${uid}-consent`}>
+          <input id={`${uid}-consent`} type="checkbox" name="consent" aria-invalid={!!errors.consent} />
+          <span>
+            Согласен(на) на <Link href="/privacy">обработку персональных данных</Link>
+          </span>
+        </label>
+        {errors.consent && <p className="field-err" role="alert">{errors.consent}</p>}
 
         <Button type="submit" size="lg" arrow disabled={status === "sending"}>
           {status === "sending" ? "Отправляем…" : "Отправить заявку"}
@@ -110,9 +134,7 @@ export function LeadForm() {
           )}
         </div>
 
-        <p className="form-legal">
-          Нажимая кнопку, вы соглашаетесь с <Link href="/privacy">обработкой персональных данных</Link>.
-        </p>
+
       </form>
     </div>
   );

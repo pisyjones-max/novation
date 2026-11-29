@@ -16,6 +16,8 @@ export function parseLead(input: unknown): ParseResult {
   if (digits.length < 10 || digits.length > 15 || phone.length > 30)
     return { ok: false, error: "Проверьте номер телефона" };
 
+  if (o.consent !== true) return { ok: false, error: "Нужно согласие на обработку персональных данных" };
+
   const interests = Array.isArray(o.interests)
     ? o.interests.filter((v): v is string => typeof v === "string" && (INTERESTS as readonly string[]).includes(v))
     : [];

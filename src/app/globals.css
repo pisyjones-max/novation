@@ -681,3 +681,8 @@ body.menu-open .header .logo { color: var(--paper); }
 .adv-ico { width: 30px; height: 30px; flex: none; color: var(--ink); transition: color .4s; }
 .adv-item:hover .adv-ico { color: var(--signal); }
 @media (max-width: 40rem) { .adv-top { margin-bottom: 1rem; } .adv-top .n { margin-bottom: 0; } }
+
+.consent { display: flex; gap: .6rem; align-items: flex-start; margin: 1.1rem 0 1rem; font-size: .85rem; color: var(--ink-2); cursor: pointer; }
+.consent input { width: 18px; height: 18px; flex: none; margin-top: .1rem; accent-color: var(--signal); }
+.consent a { text-decoration: underline; text-underline-offset: 2px; color: var(--ink); }
+.field-err { margin: -.4rem 0 .8rem; font-size: .82rem; color: #b3270f; }
