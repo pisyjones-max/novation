@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { PageEffects } from "@/components/layout/page-effects";
 import { JsonLd } from "@/components/seo/json-ld";
+import { Metrika } from "@/components/seo/metrika";
 import { absoluteUrl, messengers, site } from "@/config/site";
 
 // Заголовки — Manrope (геометрический гротеск, полноценная кириллица),
@@ -75,6 +76,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Footer />
         <PageEffects />
         <JsonLd data={siteSchema} />
+        <Metrika />
       </body>
     </html>
   );

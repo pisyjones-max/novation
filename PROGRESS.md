@@ -11,3 +11,4 @@
 - [x] Визуалы: поправлены плашка Авито и карточка «Инфографика» (Маркетплейсы)
 
 - [x] Шаг 7: раздел «Проекты» — /proekty, /proekty/[slug], блок на главной, меню, sitemap, JSON-LD
+- [x] Шаг 5: SEO — OG-картинка с кириллицей (шрифт в src/assets/fonts), manifest, error.tsx, Метрика по NEXT_PUBLIC_YM_ID
