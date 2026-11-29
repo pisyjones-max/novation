@@ -13,3 +13,4 @@
 - [x] Шаг 7: раздел «Проекты» — /proekty, /proekty/[slug], блок на главной, меню, sitemap, JSON-LD
 - [x] Шаг 5: SEO — OG-картинка с кириллицей (шрифт в src/assets/fonts), manifest, error.tsx, Метрика по NEXT_PUBLIC_YM_ID
 - [x] Шаг 6: формы — согласие на ПДн, клиентская и серверная валидация, honeypot, лимит частоты 5/10 мин, честное сообщение, если каналы не заданы
+- [x] Шаг 8: финал — typecheck и build без ошибок, sitemap.xml (7 URL) и robots.txt собираются
