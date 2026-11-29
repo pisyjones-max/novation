@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { site } from "@/config/site";
 
 export const metadata = pageMetadata({
   path: "/privacy",

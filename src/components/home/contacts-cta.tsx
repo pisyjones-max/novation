@@ -1,6 +1,6 @@
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { LeadForm } from "@/components/forms/lead-form";
-import { site } from "@/lib/site";
+import { messengers, site } from "@/config/site";
 
 export function ContactsCta() {
   return (
@@ -29,16 +29,18 @@ export function ContactsCta() {
                   <span>Почта</span>
                   <a href={`mailto:${site.email}`}>{site.email}</a>
                 </div>
-                <div className="contact-row">
-                  <span>Мессенджеры</span>
-                  <div className="messengers">
-                    {site.messengers.map((m) => (
-                      <a key={m.label} href={m.href} target="_blank" rel="noopener noreferrer">
-                        {m.label}
-                      </a>
-                    ))}
+                {messengers.length > 0 && (
+                  <div className="contact-row">
+                    <span>Мессенджеры</span>
+                    <div className="messengers">
+                      {messengers.map((m) => (
+                        <a key={m.label} href={m.href} target="_blank" rel="noopener noreferrer">
+                          {m.label}
+                        </a>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
             </div>
             <LeadForm />

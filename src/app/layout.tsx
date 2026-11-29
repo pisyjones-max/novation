@@ -6,7 +6,7 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { PageEffects } from "@/components/layout/page-effects";
 import { JsonLd } from "@/components/seo/json-ld";
-import { absoluteUrl, site } from "@/lib/site";
+import { absoluteUrl, messengers, site } from "@/config/site";
 
 // Заголовки — Manrope (геометрический гротеск, полноценная кириллица),
 // текст — Inter: де-факто стандарт интерфейсной типографики.
@@ -50,7 +50,7 @@ const siteSchema = {
       description: site.description,
       email: site.email,
       telephone: site.phone.e164,
-      sameAs: site.messengers.map((m) => m.href),
+      ...(messengers.length > 0 && { sameAs: messengers.map((m) => m.href) }),
     },
     {
       "@type": "WebSite",

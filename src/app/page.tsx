@@ -7,7 +7,7 @@ import { Process } from "@/components/home/process";
 import { AvitoSection, SitesSection } from "@/components/home/split-sections";
 import { YandexStage } from "@/components/home/yandex-stage";
 import { pageMetadata } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { site } from "@/config/site";
 
 export const metadata = pageMetadata({ path: "/", absoluteTitle: site.title, description: site.description });
 

@@ -5,7 +5,7 @@ import { useId, useState, type FormEvent } from "react";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { INTERESTS } from "@/lib/leads/types";
-import { site } from "@/lib/site";
+import { site } from "@/config/site";
 
 type Status = "idle" | "sending" | "ok" | "unavailable" | "error";
 

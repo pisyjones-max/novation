@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { site } from "@/lib/site";
+import { site } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { ButtonLink } from "@/components/ui/button";
 

@@ -7,7 +7,7 @@ import { ServicesHero } from "@/components/services/services-hero";
 import { ServicesSubnav } from "@/components/services/services-subnav";
 import { pageMetadata } from "@/lib/seo";
 import { allDirections, mainServices, moreServices } from "@/lib/services";
-import { absoluteUrl, site } from "@/lib/site";
+import { absoluteUrl, site } from "@/config/site";
 
 const description =
   "Услуги Novation: Яндекс Бизнес, Авито, сайты и интернет-магазины, Яндекс Директ и VK Ads, маркетплейсы, SEO и автоматизация — каналы привлечения клиентов в одной связке.";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "./site";
+import { site } from "@/config/site";
 
 type Input = {
   path: string;
