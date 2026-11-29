@@ -4,7 +4,7 @@ const rows = ["Характеристики", "Комплектация", "Оп�
 
 export function MarketplacesVisual() {
   const card: Pos = { left: "1.6em", top: "1.4em", width: "14.4em", "--r": "-3deg", "--m-l": "4.8em", "--m-t": "4.6em" };
-  const info: Pos = { left: "13.6em", top: "12.6em", width: "9.4em", "--r": "3deg", "--d": "-2s", padding: ".8em" };
+  const info: Pos = { left: "16.4em", top: "12.6em", width: "7.4em", "--r": "3deg", "--d": "-2s", padding: ".8em" };
   return (
     <div className="vz" aria-hidden="true">
       <div className="vz-st">
