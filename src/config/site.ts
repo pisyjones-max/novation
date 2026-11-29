@@ -18,6 +18,7 @@ export const site = {
   nav: [
     { label: "Главная", href: "/" },
     { label: "Услуги", href: "/services" },
+    { label: "Проекты", href: "/proekty" },
     { label: "Как работаем", href: "/#process" },
     { label: "Контакты", href: "/#contacts" },
   ],

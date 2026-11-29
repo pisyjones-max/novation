@@ -3,6 +3,7 @@ import { AdsSection } from "@/components/home/ads-section";
 import { ContactsCta } from "@/components/home/contacts-cta";
 import { GrowthBento } from "@/components/home/growth-bento";
 import { Hero } from "@/components/home/hero";
+import { ProjectsSection } from "@/components/home/projects-section";
 import { Process } from "@/components/home/process";
 import { AvitoSection, SitesSection } from "@/components/home/split-sections";
 import { YandexStage } from "@/components/home/yandex-stage";
@@ -22,6 +23,7 @@ export default function HomePage() {
       <GrowthBento />
       <Advantages />
       <Process />
+      <ProjectsSection />
       <ContactsCta />
     </>
   );
