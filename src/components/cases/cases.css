@@ -2,8 +2,8 @@
 .case-grid.is-compact { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
 .case-card { display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; }
 .case-link { display: block; border-radius: var(--r-m); }
-.case-shot { position: relative; aspect-ratio: 16 / 10; border-radius: var(--r-m); overflow: hidden; background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .6s var(--ease), box-shadow .6s var(--ease); }
-.case-shot img { object-fit: cover; object-position: top center; }
+.case-shot { position: relative; aspect-ratio: 2 / 1; border-radius: var(--r-m); overflow: hidden; background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .6s var(--ease), box-shadow .6s var(--ease); }
+.case-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .case-card:hover .case-shot { transform: translateY(-5px); }
 .case-info { display: flex; flex-direction: column; gap: .5rem; padding: 0 .3rem; }
 .case-type { font-size: .74rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--signal); }

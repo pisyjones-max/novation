@@ -17,3 +17,5 @@
 - [x] Задача 1: визуалы Авито и Маркетплейсов уже исправлены (06b3622), пропущено
 - [x] Задача 2: /privacy переписана, operator в site.ts (пустые поля = [укажите]); PROGRESS.md уже UTF-8 без BOM
 - [x] Задача 3: scripts/deploy.sh (+x) и .github/workflows/deploy.yml (деплой только при vars.DEPLOY_ENABLED == 'true')
+
+- [x] Zadacha 9: skriny keysov 2:1 (cover, top), shapka 90% + blur, yakorya ok (scroll-margin 90px)
