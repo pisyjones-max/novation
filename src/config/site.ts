@@ -13,6 +13,13 @@ export const site = {
     "Novation помогает бизнесу привлекать клиентов, продавать и развиваться в интернете: Яндекс Бизнес, Авито, сайты и интернет-магазины, Яндекс Директ, VK Ads, маркетплейсы, SEO и автоматизация.",
   phone: { display: "+7 (915) 468-39-25", href: "tel:+79154683925", e164: "+79154683925" },
   email: "sysoeveg@yandex.ru",
+  operator: { name: "", inn: "", address: "", email: "", dateUpdated: "" } as {
+    name: string;
+    inn: string;
+    address: string;
+    email: string;
+    dateUpdated: string;
+  },
   telegram: { label: "Telegram", href: "https://t.me/TODO_telegram_username", placeholder: true },
   whatsapp: { label: "WhatsApp", href: "https://wa.me/70000000000", placeholder: true },
   nav: [
